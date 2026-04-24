@@ -4,19 +4,73 @@
  */
 package com.mycompany.laboratorio2;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author umg
  */
 public class Login extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Login.class.getName());
+
+    public static final java.util.ArrayList<Usuarios> usuarios = new java.util.ArrayList<>();
+
+    private int intentos = 0;
 
     /**
      * Creates new form Login
      */
     public Login() {
         initComponents();
+        setLocationRelativeTo(null);
+        setSize(450, 350);
+        setResizable(false);
+        
+        getContentPane().setBackground(new java.awt.Color(236, 240, 245));
+        
+        jButton1.setBackground(new java.awt.Color(0, 123, 255));
+        jButton1.setForeground(java.awt.Color.WHITE);
+        jButton1.setOpaque(true);
+        jButton1.setBorderPainted(false);
+
+        jButton2.setBackground(new java.awt.Color(108, 117, 125));
+        jButton2.setForeground(java.awt.Color.WHITE);
+        jButton2.setOpaque(true);
+        jButton2.setBorderPainted(false);
+
+        Login.usuarios.clear();
+        Login.usuarios.addAll(UsuariosDB.obtenerUsuarios());
+        System.out.println("Usuarios recargados al abrir Login: " + Login.usuarios.size());
+
+        jToggleButton1.addActionListener(evt -> {
+            if (jToggleButton1.isSelected()) {
+                // Muestra la contraseña
+                jPasswordField1.setEchoChar((char) 0);
+                jToggleButton1.setText("🙈");
+            } else {
+                // Oculta la contraseña
+                jPasswordField1.setEchoChar('•');
+                jToggleButton1.setText("👁");
+            }
+        });
+
+        jButton2.addActionListener(evt -> {
+            DesbloquearUsuario ventana = new DesbloquearUsuario();
+            ventana.setVisible(true);
+
+            ventana.addWindowListener(new java.awt.event.WindowAdapter() {
+                @Override
+                public void windowClosed(java.awt.event.WindowEvent e) {
+                    java.util.ArrayList<Usuarios> nuevaLista = UsuariosDB.obtenerUsuarios();
+                    Login.usuarios.clear();
+                    Login.usuarios.addAll(nuevaLista);
+                    for (Usuarios u : Login.usuarios) {
+                        System.out.println("  - " + u.getNombreUsuario() + " | " + u.getContrasena() + " | " + u.getEstado());
+                    }
+                }
+            });
+        });
     }
 
     /**
@@ -28,12 +82,18 @@ public class Login extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jRadioButtonMenuItem1 = new javax.swing.JRadioButtonMenuItem();
         jLabel1 = new javax.swing.JLabel();
         jTextField1 = new javax.swing.JTextField();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jPasswordField1 = new javax.swing.JPasswordField();
         jButton1 = new javax.swing.JButton();
+        jToggleButton1 = new javax.swing.JToggleButton();
+        jButton2 = new javax.swing.JButton();
+
+        jRadioButtonMenuItem1.setSelected(true);
+        jRadioButtonMenuItem1.setText("jRadioButtonMenuItem1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -62,6 +122,20 @@ public class Login extends javax.swing.JFrame {
             }
         });
 
+        jToggleButton1.setText("👁");
+        jToggleButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jToggleButton1ActionPerformed(evt);
+            }
+        });
+
+        jButton2.setText("Unblock User");
+        jButton2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton2ActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -72,19 +146,24 @@ public class Login extends javax.swing.JFrame {
                         .addGap(157, 157, 157)
                         .addComponent(jLabel1))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(97, 97, 97)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel2)
-                            .addComponent(jLabel3))
+                        .addGap(45, 45, 45)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jLabel3)
+                            .addComponent(jLabel2))
                         .addGap(18, 18, 18)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jTextField1, javax.swing.GroupLayout.DEFAULT_SIZE, 137, Short.MAX_VALUE)
-                            .addComponent(jPasswordField1))))
-                .addContainerGap(84, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(jButton1)
-                .addGap(159, 159, 159))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jPasswordField1, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGap(24, 24, 24)
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                            .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                            .addComponent(jButton2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jToggleButton1)))))
+                .addContainerGap(147, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -98,10 +177,13 @@ public class Login extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel3)
-                    .addComponent(jPasswordField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
+                    .addComponent(jPasswordField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jToggleButton1))
+                .addGap(28, 28, 28)
                 .addComponent(jButton1)
-                .addContainerGap(143, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jButton2)
+                .addContainerGap(97, Short.MAX_VALUE))
         );
 
         pack();
@@ -116,8 +198,57 @@ public class Login extends javax.swing.JFrame {
     }//GEN-LAST:event_jPasswordField1ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
+
+        String usuarioIngresado = jTextField1.getText();
+        String contrasenaIngresada = new String(jPasswordField1.getPassword());
+
+        if (intentos >= 3) {
+            JOptionPane.showMessageDialog(this, "Cuenta bloqueada. Demasiados intentos fallidos.");
+            return;
+        }
+
+        // Busca el usuario en el ArrayList
+        Usuarios usuarioEncontrado = null;
+        for (Usuarios u : usuarios) {
+            if (u.getNombreUsuario().equals(usuarioIngresado)) {
+                usuarioEncontrado = u;
+                break;
+            }
+        }
+
+        // Valida usuario y contraseña
+        if (usuarioEncontrado != null && usuarioEncontrado.getContrasena().equals(contrasenaIngresada)) {
+
+            if (usuarioEncontrado.getEstado().equals("Inactivo")) {
+                JOptionPane.showMessageDialog(this, "Usuario inactivo. No puede ingresar al sistema.");
+                return;
+            }
+            intentos = 0;
+            MenuPrincipal menu = new MenuPrincipal();
+            menu.setVisible(true);
+            this.dispose();
+        } else {
+            intentos++;
+            int restantes = 3 - intentos;
+
+            if (intentos >= 3) {
+                JOptionPane.showMessageDialog(this, "Cuenta bloqueada por demasiados intentos fallidos.");
+                jButton1.setEnabled(false);
+                jTextField1.setEnabled(false);
+                jPasswordField1.setEnabled(false);
+            } else {
+                JOptionPane.showMessageDialog(this, "Usuario o contraseña incorrectos.\nIntentos restantes: " + restantes);
+            }
+        }
     }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jToggleButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jToggleButton1ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton2ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -141,15 +272,22 @@ public class Login extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Login().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> {
+            Login login = new Login();
+            login.setLocationRelativeTo(null); // centra en pantalla
+            login.setVisible(true);
+        });
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JPasswordField jPasswordField1;
+    private javax.swing.JRadioButtonMenuItem jRadioButtonMenuItem1;
     private javax.swing.JTextField jTextField1;
+    private javax.swing.JToggleButton jToggleButton1;
     // End of variables declaration//GEN-END:variables
 }

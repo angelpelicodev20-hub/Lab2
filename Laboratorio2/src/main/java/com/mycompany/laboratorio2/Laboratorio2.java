@@ -11,7 +11,10 @@ package com.mycompany.laboratorio2;
 public class Laboratorio2 {
 
     public static void main(String[] args) {
-        Login log = new Login();
-        log.setVisible(true);
+        TablaUsuariosDB.Usuarios();
+
+        java.awt.EventQueue.invokeLater(() -> {
+            new Login().setVisible(true); // 
+        });
     }
 }
